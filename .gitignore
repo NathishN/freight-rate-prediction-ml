@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.mplconfig/
+.DS_Store
+Thumbs.db
+*.log
+.env
+*.pem
+*.key
+loom_script.md

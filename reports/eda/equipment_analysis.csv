@@ -1,0 +1,4 @@
+equipment,rows,mean_rate,median_rate,mean_rpm,median_rpm,mean_distance,mean_abs_weight
+Dry Van,27202,2271.549,1953.035,2.115,2.046,1137.279,31389.813
+Flatbed,8753,2445.087,2076.81,2.295,2.22,1132.515,31480.436
+Reefer,12045,2553.637,2196.67,2.383,2.312,1135.074,31433.276

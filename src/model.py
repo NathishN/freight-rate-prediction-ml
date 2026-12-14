@@ -34,12 +34,7 @@ class FreightRateModel:
         backfit_iterations: int = BACKFIT_ITERATIONS,
         weight_mode: str = "abs",
     ) -> None:
-        cols = list(feature_cols)
-        if weight_mode == "neg_as_missing" and "weight_is_neg" not in cols:
-            # Place weight_is_neg right after weight_is_missing for clean ordering
-            idx = cols.index("weight_is_missing") + 1 if "weight_is_missing" in cols else len(cols)
-            cols.insert(idx, "weight_is_neg")
-        self.feature_cols = cols
+        self.feature_cols = list(feature_cols)
         self.use_weekday = use_weekday
         self.xgb_params = dict(XGB_PARAMS if xgb_params is None else xgb_params)
         self.backfit_iterations = backfit_iterations

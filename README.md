@@ -37,7 +37,7 @@ python run_all.py
 ```
 
 - **Expected Runtime**: **~8–10 minutes** on a multi-core CPU. Most of that time is spent in `src.validate` refitting models across 5 chronological splits, 3 unseen-city holdout seeds, and feature/weight ablations. Running final training, prediction, and scoring alone (`python -m src.predict` + `score.py`) takes **under 1 minute**.
-- **Determinism**: Outputs are deterministic (`RANDOM_SEED = 42`) given the pinned library versions in `requirements.txt`; the committed `validation_predictions.csv` and `data/december_chart_inputs.csv` were generated with Python `3.12.4` and `xgboost==3.3.0`.
+- **Reproducibility**: Results are reproducible (`RANDOM_SEED = 42`) and verified byte-for-byte (`SHA-256`) in the tested Windows / Python `3.12.4` CPU environment with `xgboost==3.3.0` (`validation_predictions.csv` and `data/december_chart_inputs.csv`). Minor floating-point differences may still occur across different operating systems, CPU/GPU architectures, or dependency builds.
 
 Or run individual stages:
 

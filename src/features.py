@@ -62,8 +62,7 @@ def build_features(
         out["weight_abs"] = w_eff.fillna(state.weight_median)
     elif state.weight_mode == "neg_as_missing":
         w_eff = w_raw.where(w_raw >= 0, np.nan)
-        out["weight_is_missing"] = w_raw.isna().astype(int)
-        out["weight_is_neg"] = (w_raw < 0).fillna(False).astype(int)
+        out["weight_is_missing"] = w_eff.isna().astype(int)
         out["weight_is_capped"] = (w_eff == WEIGHT_CAP).fillna(False).astype(int)
         out["weight_abs"] = w_eff.fillna(state.weight_median)
     elif state.weight_mode == "raw":
